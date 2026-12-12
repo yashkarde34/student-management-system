@@ -1,0 +1,14 @@
+# Private database configuration
+studentmanagement/src/main/resources/application.properties
+
+# Maven generated files
+studentmanagement/target/
+
+# Java compiled files
+*.class
+
+# Logs
+*.log
+
+# IDE files
+.idea/

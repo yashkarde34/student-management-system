@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🎓</div>
+            <div>
+                <h2>SMS</h2>
+                <p>Student Management<br>System</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">⌂ <span>Dashboard</span></a>
+            <a href="#addStudent" class="nav-link">＋ <span>Add Student</span></a>
+            <a href="#students" class="nav-link">♟ <span>View Students</span></a>
+            <a href="#courses" class="nav-link">▥ <span>Courses</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-illustration">🎓</div>
+            <div class="book-stack">📚</div>
+            <p>Learn • Manage • Grow</p>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div class="topbar-welcome">
+                <h2>Welcome Back!</h2>
+                <p>Manage your students efficiently</p>
+            </div>
+
+            <div class="topbar-profile">
+                <span id="currentDate"></span>
+                <div class="profile-avatar">A</div>
+                <span class="admin-name">Admin</span>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <!-- HERO BANNER -->
+            <section class="hero-banner" id="dashboard">
+                <div class="hero-text">
+                    <h1>Student Management System</h1>
+                    <p>A modern and intelligent way to manage your students</p>
+                    <a href="#addStudent" class="hero-button">
+                        Add New Student <span>→</span>
+                    </a>
+                </div>
+                <div class="hero-art">🎓</div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card stat-blue">
+                    <div class="stat-icon">👥</div>
+                    <div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                        <small>Registered students</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-green">
+                    <div class="stat-icon">✓</div>
+                    <div>
+                        <p>Active Students</p>
+                        <h2 id="activeStudents">0</h2>
+                        <small>Currently registered</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-orange">
+                    <div class="stat-icon">Ⅱ</div>
+                    <div>
+                        <p>Inactive Students</p>
+                        <h2 id="inactiveStudents">0</h2>
+                        <small>Need attention</small>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-purple">
+                    <div class="stat-icon">▤</div>
+                    <div>
+                        <p>Total Courses</p>
+                        <h2 id="totalCourses">0</h2>
+                        <small>Available courses</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD ANALYTICS -->
+            <section class="analytics-section">
+
+                <div class="panel-heading">
+                    <span class="heading-icon">📊</span>
+                    <h2>Dashboard Analytics</h2>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <div class="panel chart-panel">
+                        <h3>Students by Course</h3>
+                        <p>Course-wise student distribution</p>
+
+                        <div class="chart-container">
+                            <canvas id="courseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel chart-panel">
+                        <h3>Student Status</h3>
+                        <p>Active vs Inactive students</p>
+
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ADD STUDENT FORM -->
+            <section class="panel add-panel" id="addStudent">
+
+                <div class="panel-heading">
+                    <span class="heading-icon">♟</span>
+                    <h2>Add New Student</h2>
+                </div>
+
+                <form id="studentForm">
+
+                    <div class="form-field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name"
+                            placeholder="Enter student name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="roll">Roll Number</label>
+                        <input type="text" id="roll"
+                            placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email"
+                            placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="course">Course</label>
+                        <input type="text" id="course"
+                            placeholder="Enter course" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="status">Student Status</label>
+                        <select id="status" required>
+                            <option value="Active" selected>Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="add-button">
+                        Add Student <span>＋</span>
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- STUDENT TABLE -->
+            <section class="panel student-panel" id="students">
+
+                <div class="student-heading">
+
+                    <div class="panel-heading">
+                        <span class="heading-icon">👥</span>
+                        <h2>Student List</h2>
+                    </div>
+
+                    <!-- SEARCH -->
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="studentSearch"
+                            placeholder="Search students...">
+                    </div>
+
+                    <!-- COURSE FILTER -->
+                    <div class="course-filter">
+                        <select id="courseFilter">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+
+                    <!-- EXPORT BUTTONS -->
+                    <div class="export-buttons">
+
+                        <button type="button" id="exportExcel"
+                            class="export-excel">
+                            📊 Export Excel
+                        </button>
+
+                        <button type="button" id="exportCSV"
+                            class="export-csv">
+                            📄 Export CSV
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- TABLE CONTROLS -->
+                <div class="table-controls">
+                    <label for="pageSize">Show</label>
+                    <select id="pageSize">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                    </select>
+                    <span>entries</span>
+                </div>
+
+                <!-- STUDENT TABLE -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentList"></tbody>
+                    </table>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="table-footer">
+                    <p id="tableInfo">Showing 0 entries</p>
+
+                    <div class="pagination">
+                        <button type="button" id="previousPage">Previous</button>
+                        <span id="pageNumber">1</span>
+                        <button type="button" id="nextPage">Next</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- COURSES -->
+            <section class="panel courses-panel" id="courses">
+
+                <div class="panel-heading">
+                    <span class="heading-icon">📚</span>
+                    <h2>Available Courses</h2>
+                </div>
+
+                <p>Manage your student course information through the student form.</p>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 Student Management System. All rights reserved.
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div id="editModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Edit Student</h2>
+        <p>Update student information</p>
+
+        <form id="editStudentForm">
+
+            <input type="hidden" id="editId">
+
+            <label>Student Name</label>
+            <input type="text" id="editName" required>
+
+            <label>Roll Number</label>
+            <input type="text" id="editRoll" required>
+
+            <label>Email Address</label>
+            <input type="email" id="editEmail" required>
+
+            <label>Course</label>
+            <input type="text" id="editCourse" required>
+
+            <label for="editStatus">Student Status</label>
+            <select id="editStatus" required>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button type="button" id="cancelEdit">Cancel</button>
+                <button type="submit">Update Student</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="deleteModal" class="modal">
+
+    <div class="modal-content delete-modal-content">
+
+        <div class="delete-icon">!</div>
+
+        <h2>Delete Student?</h2>
+
+        <p>
+            Are you sure you want to delete this student?
+            This action cannot be undone.
+        </p>
+
+        <input type="hidden" id="deleteStudentId">
+
+        <div class="modal-buttons">
+            <button type="button" id="cancelDelete">Cancel</button>
+            <button type="button" id="confirmDelete">Yes, Delete</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- CHART.JS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CUSTOM JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
